@@ -4,18 +4,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRIMAX MOVIES</title>
 <style>
-body{margin:0;font-family:Arial;background:#FF4D00;text-align:center;color:black}
+:root{ --main:#FF4D00; --accent:#FFC107; }
+body{margin:0;font-family:Arial;background:var(--main);text-align:center;color:black}
 .top{display:flex;justify-content:space-between;align-items:center;padding:15px}
 .logo{font-size:22px;font-weight:900;cursor:pointer}
-.logo span{color:#FFC107}
-.login{background:#FFC107;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+.logo span{color:var(--accent)}
+.login{background:var(--accent);padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
 h1{font-size:48px;line-height:1.1;margin:12px 10px}
-h1 span{color:#FFC107}
+h1 span{color:var(--accent)}
 p{padding:0 20px;font-size:18px}
 .btn{display:block;margin:12px 20px;padding:15px;border-radius:30px;font-size:18px;font-weight:bold;text-decoration:none}
-.yellow{background:#FFC107;color:white}
-.white{background:white;color:#FF4D00}
-.outline{border:2px solid #FFC107;color:#FFC107}
+.yellow{background:var(--accent);color:white}
+.white{background:white;color:var(--main)}
+.outline{border:2px solid var(--accent);color:var(--accent)}
 .red{background:#E60000;color:white}
 #movies{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;padding:15px}
 .movie-card{width:160px;background:#222;color:white;border-radius:10px;padding:10px;text-align:center}
@@ -26,6 +27,22 @@ p{padding:0 20px;font-size:18px}
 .scroll-hint{color:#fff;font-size:14px;margin-top:15px;animation:bounceUpDown 1.2s infinite}
 .reveal{opacity:0;transform:translateY(40px);transition:0.7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
+/* ===== HAMBURGER MENU ===== */
+.menu-btn{background:transparent;border:none;padding:5px;cursor:pointer}
+.menu-btn div{width:28px;height:4px;background:white;margin:5px 0;border-radius:5px}
+#sideMenu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#111;z-index:10001;transition:0.3s;text-align:left;padding:20px;box-sizing:border-box;overflow-y:auto}
+#sideMenu.open{left:0}
+#sideMenu a{display:block;color:white;padding:14px 10px;text-decoration:none;font-size:18px;border-bottom:1px solid #222}
+#sideMenu a:active{background:var(--main)}
+#menuOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:10000}
+#menuOverlay.show{display:block}
+.close-menu{background:none;border:none;color:white;font-size:24px;float:right;cursor:pointer}
+/* ===== THEME PICKER ===== */
+.theme-box{background:#000;margin:20px 15px;padding:20px;border-radius:20px;border:2px solid var(--accent)}
+.theme-box h3{color:white;margin:0 0 12px}
+.theme-box p{color:#ccc;font-size:13px;padding:0}
+.color-btn{width:42px;height:42px;border-radius:50%;border:3px solid white;margin:5px;cursor:pointer}
+.color-btn.active{border-color:#00FF88;transform:scale(1.15)}
 </style></head>
 <body>
 <!-- WELCOME POPUP START -->
@@ -60,10 +77,29 @@ setInterval(createSnow,200);
 </script>
 <!-- CHRISTMAS SNOW END -->
 <style>.bounce-letter{display:inline-block;animation:bounceUpDown 1s ease-in-out infinite}@keyframes bounceUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}</style>
+
+<!-- ===== HAMBURGER + MENU ===== -->
+<div id="menuOverlay" onclick="closeMenu()"></div>
+<div id="sideMenu">
+  <button class="close-menu" onclick="closeMenu()">✕</button>
+  <h2 style="color:white;margin:10px 0 20px;">🎬 PRIMAX<span style="color:var(--accent)">.MOVIES</span></h2>
+  <a href="#" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">🏠 Home</a>
+  <a href="#" onclick="closeMenu();goToLogin()">🔑 Login</a>
+  <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
+  <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
+  <a href="Telegram.html">📺 Channels</a>
+  <a href="#" onclick="closeMenu();document.getElementById('adsBox').scrollIntoView({behavior:'smooth'})">📢 Ads</a>
+  <a href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
+  <a href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
+  <p style="color:#888;font-size:12px;padding:0;margin-top:20px;">By Mr. Daham</p>
+</div>
+
 <div class="top">
+  <button class="menu-btn" onclick="openMenu()"><div></div><div></div><div></div></button>
   <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">🎬 PRIMAX<span>.MOVIES</span></div>
   <div class="login" onclick="goToLogin()">Login</div>
 </div>
+
 <div class="hero">
 <h1>PRIMAX<br><span>MOVIES</span><br><span class="bounce-letter">&</span> TRAILERS</h1>
 <p>අලුත්ම Movies, Updates & Trailers ඔක්කොම මෙතනින්. මුලින්ම බලන්න අපේ Channel එකට Join වෙන්න.</p>
@@ -73,7 +109,7 @@ setInterval(createSnow,200);
 <h2 style="color:white;text-align:center;margin-top:20px">🎬 Latest Movies - Auto Updated</h2>
 <div id="movies"><p style="color:white;text-align:center">Loading movies...</p></div>
 </div>
-<div class="reveal">
+<div class="reveal" id="adsBox">
 <a class="btn yellow" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">✅ Get Started Now!</a>
 <a class="btn outline" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">💬 WhatsApp Channel</a>
 <a class="btn outline" href="Telegram.html">📲 Telegram Channel</a>
@@ -135,6 +171,22 @@ function goToLogin(){var box=document.getElementById("loginBox");if(box)box.scro
   </div>
 </div>
 </div>
+
+<!-- ===== THEME COLOUR - USER CAN CHANGE ===== -->
+<div class="reveal">
+  <div class="theme-box">
+    <h3>🎨 Theme Colour එක තෝරන්න</h3>
+    <p>ඔයාට ඕන පාට Click කරන්න. ඒ පාට Save වෙනවා!</p>
+    <button class="color-btn" data-theme="#FF4D00|#FFC107" style="background:#FF4D00;" onclick="changeTheme('#FF4D00','#FFC107',this)"></button>
+    <button class="color-btn" data-theme="#000000|#FF0000" style="background:#000;" onclick="changeTheme('#000000','#FF0000',this)"></button>
+    <button class="color-btn" data-theme="#0B3DFF|#00D4FF" style="background:#0B3DFF;" onclick="changeTheme('#0B3DFF','#00D4FF',this)"></button>
+    <button class="color-btn" data-theme="#0B3D2E|#00FF88" style="background:#0B3D2E;" onclick="changeTheme('#0B3D2E','#00FF88',this)"></button>
+    <button class="color-btn" data-theme="#6A00FF|#FF00AA" style="background:#6A00FF;" onclick="changeTheme('#6A00FF','#FF00AA',this)"></button>
+    <button class="color-btn" data-theme="#FF0090|#FFC107" style="background:#FF0090;" onclick="changeTheme('#FF0090','#FFC107',this)"></button>
+    <button class="color-btn" data-theme="#111111|#FFFFFF" style="background:#111;" onclick="changeTheme('#111111','#FFFFFF',this)"></button>
+  </div>
+</div>
+
 <script>
 function getCoins(){return parseInt(localStorage.getItem("primax_coins")||"0");}
 function setCoins(c){localStorage.setItem("primax_coins",c);document.getElementById("coinBal").innerHTML=c;}
@@ -169,6 +221,22 @@ showBox();
 <script>
 function toggleWa(){let p=document.getElementById('waPopup');if(p.style.display==='block'){p.style.display='none';}else{p.style.display='block';}}
 function openHollywood(){let user=localStorage.getItem("primax_user");if(!user){alert("Mulin Login wenna ona! 🔐 Hollywood Updates balanna Login wenna!");document.getElementById("loginBox").scrollIntoView({behavior:"smooth"});return;}window.open("Hollywood.html","_blank");}
+/* ===== MENU + THEME FUNCTIONS ===== */
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
+function changeTheme(main,accent,btn){
+  document.documentElement.style.setProperty('--main',main);
+  document.documentElement.style.setProperty('--accent',accent);
+  localStorage.setItem('primax_theme_main',main);
+  localStorage.setItem('primax_theme_accent',accent);
+  document.querySelectorAll('.color-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+(function(){
+  var m=localStorage.getItem('primax_theme_main');
+  var a=localStorage.getItem('primax_theme_accent');
+  if(m&&a){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--accent',a);}
+})();
 </script>
 <script>
 const OMDB_KEY = "11a00413";
