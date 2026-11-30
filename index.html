@@ -3,190 +3,168 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRIMAX MOVIES</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{ --main:#FF4D00; --accent:#FFC107; }
-*{font-family:'Poppins',sans-serif !important;}
-body{margin:0;background:linear-gradient(180deg,#FF4D00 0%,#FF2D55 50%,#6A00FF 100%);background-attachment:fixed;text-align:center;color:black;min-height:100vh}
-.top{display:flex;justify-content:space-between;align-items:center;padding:15px}
-.logo{font-size:22px;font-weight:900;cursor:pointer;color:white;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
-.logo span{color:var(--accent)}
-.login{background:var(--accent);padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
-h1{font-size:52px;line-height:1.1;margin:12px 10px;color:white;text-shadow:0 4px 20px rgba(0,0,0,0.3)}
-h1 span{color:var(--accent)}
-p{padding:0 20px;font-size:18px}
-.btn{display:block;margin:12px 20px;padding:15px;border-radius:30px;font-size:18px;font-weight:bold;text-decoration:none;backdrop-filter:blur(10px);box-shadow:0 8px 25px rgba(0,0,0,0.2)}
-.yellow{background:linear-gradient(45deg,#FFC107,#FF8A00);color:white}
-.white{background:rgba(255,255,255,0.9);color:#FF4D00}
-.outline{border:2px solid rgba(255,255,255,0.5);color:white;background:rgba(255,255,255,0.1)}
-.red{background:#E60000;color:white}
-#movies{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;padding:15px}
-.movie-card{width:160px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);color:white;border-radius:16px;padding:10px;text-align:center;border:1px solid rgba(255,255,255,0.3);box-shadow:0 8px 25px rgba(0,0,0,0.2)}
-.movie-card img{width:100%;border-radius:12px}
-.movie-card h3{font-size:14px;margin:8px 0 4px}
-.movie-card p{font-size:12px;color:#eee;margin:0}
-.hero{min-height:55vh;display:flex;flex-direction:column;justify-content:center;padding:25px 0}
-.scroll-hint{color:#fff;font-size:14px;margin-top:15px;animation:bounceUpDown 1.2s infinite}
+*{font-family:'Poppins',sans-serif}
+:root{ --main:#FF4D00; --main2:#FF2D55; }
+body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 100%);background-attachment:fixed}
 .reveal{opacity:0;transform:translateY(40px);transition:0.7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
-/* ===== HAMBURGER MENU ===== */
-.menu-btn{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:8px 10px;cursor:pointer;backdrop-filter:blur(10px)}
-.menu-btn div{width:26px;height:3px;background:white;margin:5px 0;border-radius:5px}
-#sideMenu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:rgba(17,17,17,0.95);backdrop-filter:blur(15px);z-index:10001;transition:0.35s;text-align:left;padding:20px;box-sizing:border-box;overflow-y:auto;border-right:1px solid rgba(255,255,255,0.2)}
+#sideMenu{transition:0.35s}
 #sideMenu.open{left:0}
-#sideMenu a{display:block;color:white;padding:14px 10px;text-decoration:none;font-size:17px;border-bottom:1px solid #222;border-radius:10px}
-#sideMenu a:active{background:var(--main)}
-#menuOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:10000}
-#menuOverlay.show{display:block}
-.close-menu{background:none;border:none;color:white;font-size:24px;float:right;cursor:pointer}
-/* ===== THEME PICKER - GLASS ===== */
-.theme-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);margin:20px 15px;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,0.35);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-.theme-box h3{color:white;margin:0 0 12px}
-.theme-box p{color:#eee;font-size:13px;padding:0}
-.color-btn{width:42px;height:42px;border-radius:50%;border:3px solid white;margin:5px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
-.color-btn.active{border-color:#00FF88;transform:scale(1.15)}
-.glass-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.3);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-</style></head>
-<body>
-<!-- WELCOME POPUP START -->
-<style>
-#welcomePopup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;box-sizing:border-box}
-.popup-box{background:white;border-radius:20px;padding:30px 20px;text-align:center;max-width:380px;width:100%;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.3);animation:popUp 0.4s ease}
+@keyframes bounceUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.bounce-letter{display:inline-block;animation:bounceUpDown 1s ease-in-out infinite}
 @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
-.popup-close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer;color:#333;border:none;background:none}
-.popup-box h2{color:#111;font-size:24px;margin:10px 0}
-.popup-box h2 span{color:#ff8a00}
-.popup-box p{color:#555;font-size:15px;line-height:1.5}
-.popup-btn{display:block;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px;font-size:16px;color:white;background:#25D366}
-.popup-later{display:block;margin-top:15px;color:#777;font-size:14px;text-decoration:underline;cursor:pointer}
+.popup-box{animation:popUp 0.4s ease}
+@keyframes fall{to{transform:translateY(105vh)}}
+.snowflake{position:fixed;top:-10px;color:white;z-index:10000;pointer-events:none;animation:fall linear infinite}
+/* asitha.top වගේ Theme Button */
+.theme-dot{width:38px;height:38px;border-radius:50%;border:3px solid white;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.3);position:relative;flex-shrink:0}
+.theme-dot.active{border-color:#FFD700;transform:scale(1.15)}
+.theme-plus{position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;background:#FFC107;border-radius:50%;font-size:12px;line-height:18px;color:black;font-weight:900;border:2px solid white}
 </style>
-<div id="welcomePopup">
-  <div class="popup-box">
-    <button class="popup-close" onclick="closePopup()">✕</button>
-    <div style="font-size:50px;">🔔</div>
-    <h2>Welcome to <span>PRIMAX MOVIES!</span></h2>
-    <p>By Mr. Daham<br>Stay updated with the latest Movies. Don't forget to follow our WhatsApp Channel!</p>
-    <a class="popup-btn" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">📱 Follow WhatsApp Channel</a>
-    <span class="popup-later" onclick="closePopup()">No thanks, maybe later</span>
+</head>
+<body class="m-0 text-center text-black pb-24">
+
+<!-- WELCOME POPUP -->
+<div id="welcomePopup" class="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[9999] p-5">
+  <div class="popup-box bg-white rounded-3xl p-7 text-center max-w-[380px] w-full relative shadow-2xl">
+    <button class="absolute top-2 right-4 text-2xl text-gray-700" onclick="closePopup()">✕</button>
+    <div class="text-5xl">🔔</div>
+    <h2 class="text-2xl font-bold my-2">Welcome to <span class="text-orange-500">PRIMAX MOVIES!</span></h2>
+    <p class="text-gray-500 text-sm leading-relaxed">By Mr. Daham<br>Stay updated with the latest Movies. Don't forget to follow our WhatsApp Channel!</p>
+    <a class="block p-3.5 rounded-xl font-bold mt-3 text-white bg-green-500" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">📱 Follow WhatsApp Channel</a>
+    <span class="block mt-4 text-gray-500 text-sm underline cursor-pointer" onclick="closePopup()">No thanks, maybe later</span>
   </div>
 </div>
 <script>function closePopup(){document.getElementById('welcomePopup').style.display='none';}</script>
-<!-- WELCOME POPUP END -->
-<!-- CHRISTMAS SNOW START -->
-<style>.snowflake{position:fixed;top:-10px;color:white;font-size:1em;z-index:10000;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translateY(105vh)}}</style>
 <script>
-function createSnow(){const flake=document.createElement('div');flake.className='snowflake';flake.textContent='❄';flake.style.left=Math.random()*100+'vw';flake.style.fontSize=(Math.random()*15+10)+'px';flake.style.opacity=Math.random()*0.8+0.3;flake.style.animationDuration=(Math.random()*4+4)+'s';document.body.appendChild(flake);setTimeout(()=>{flake.remove()},8000);}
+function createSnow(){const f=document.createElement('div');f.className='snowflake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(Math.random()*15+10)+'px';f.style.opacity=Math.random()*0.8+0.3;f.style.animationDuration=(Math.random()*4+4)+'s';document.body.appendChild(f);setTimeout(()=>{f.remove()},8000);}
 setInterval(createSnow,200);
 </script>
-<!-- CHRISTMAS SNOW END -->
-<style>.bounce-letter{display:inline-block;animation:bounceUpDown 1s ease-in-out infinite}@keyframes bounceUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}</style>
 
-<!-- ===== HAMBURGER + MENU ===== -->
-<div id="menuOverlay" onclick="closeMenu()"></div>
-<div id="sideMenu">
-  <button class="close-menu" onclick="closeMenu()">✕</button>
-  <h2 style="color:white;margin:10px 0 20px;">🎬 PRIMAX<span style="color:var(--accent)">.MOVIES</span></h2>
-  <a href="#" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">🏠 Home</a>
-  <a href="#" onclick="closeMenu();goToLogin()">🔑 Login</a>
-  <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
-  <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
-  <a href="Telegram.html">📺 Channels</a>
-  <a href="#" onclick="closeMenu();document.getElementById('adsBox').scrollIntoView({behavior:'smooth'})">📢 Ads</a>
-  <a href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
-  <a href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
-  <p style="color:#888;font-size:12px;padding:0;margin-top:20px;">By Mr. Daham</p>
-</div>
-
-<div class="top">
-  <button class="menu-btn" onclick="openMenu()"><div></div><div></div><div></div></button>
-  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">🎬 PRIMAX<span>.MOVIES</span></div>
-  <div class="login" onclick="goToLogin()">Login</div>
-</div>
-
-<div class="hero">
-<h1>PRIMAX<br><span>MOVIES</span><br><span class="bounce-letter">&</span> TRAILERS</h1>
-<p style="color:white">අලුත්ම Movies, Updates & Trailers ඔක්කොම මෙතනින්. මුලින්ම බලන්න අපේ Channel එකට Join වෙන්න.</p>
-<div class="scroll-hint">👇 Scroll Down 👇</div>
-</div>
-<div class="reveal">
-<h2 style="color:white;text-align:center;margin-top:20px">🎬 Latest Movies - Auto Updated</h2>
-<div id="movies"><p style="color:white;text-align:center">Loading movies...</p></div>
-</div>
-<div class="reveal" id="adsBox">
-<a class="btn yellow" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">✅ Get Started Now!</a>
-<a class="btn outline" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">💬 WhatsApp Channel</a>
-<a class="btn outline" href="Telegram.html">📲 Telegram Channel</a>
-<button onclick="openHollywood()" style="padding:12px 20px;background:#D32F2F;color:#fff;border:none;border-radius:25px;font-weight:800;font-size:15px;">🎬 Hollywood Updates</button>
-</div>
-<div class="reveal">
-<div class="glass-card" style="margin:30px 15px; overflow:hidden; text-align:center; padding-bottom:20px;">
-  <img src="https://lumiere-a.akamaihd.net/v1/images/image_c032ad1b.jpeg?region=0,0,540,810" style="width:100%; display:block;" alt="Avengers Doomsday">
-  <h2 style="color:#FFD700; margin:15px 0 5px; font-size:24px;">🔥 AVENGERS: DOOMSDAY 🔥</h2>
-  <p style="color:white; margin:0;">Coming Soon - 18 Dec 2026</p>
-  <div id="countdown" style="display:flex; justify-content:center; gap:10px; margin-top:15px;">
-    <div style="background:rgba(0,0,0,0.4); padding:10px; border-radius:12px; min-width:60px;"><b id="d" style="color:white; font-size:22px;">00</b><br><span style="color:#FFD700; font-size:12px;">DAYS</span></div>
-    <div style="background:rgba(0,0,0,0.4); padding:10px; border-radius:12px; min-width:60px;"><b id="h" style="color:white; font-size:22px;">00</b><br><span style="color:#FFD700; font-size:12px;">HOURS</span></div>
-    <div style="background:rgba(0,0,0,0.4); padding:10px; border-radius:12px; min-width:60px;"><b id="m" style="color:white; font-size:22px;">00</b><br><span style="color:#FFD700; font-size:12px;">MINS</span></div>
-    <div style="background:rgba(0,0,0,0.4); padding:10px; border-radius:12px; min-width:60px;"><b id="s" style="color:white; font-size:22px;">00</b><br><span style="color:#FFD700; font-size:12px;">SECS</span></div>
+<!-- ===== HAMBURGER MENU - asitha.top වගේම ===== -->
+<div id="menuOverlay" onclick="closeMenu()" class="fixed inset-0 bg-black/50 hidden z-[10000]"></div>
+<div id="sideMenu" class="fixed top-0 -left-[280px] w-[280px] h-full z-[10001] text-left p-5 overflow-y-auto" style="background:var(--main)">
+  <div class="flex justify-between items-center">
+    <h2 class="text-black text-xl font-black">🤖 PRIMAX<span class="text-yellow-200">.top</span></h2>
+    <div class="flex gap-2 items-center">
+      <span class="bg-yellow-300 px-4 py-1.5 rounded-full font-bold text-sm cursor-pointer" onclick="closeMenu();goToLogin()">Login</span>
+      <button class="text-2xl font-black text-black" onclick="closeMenu()">✕</button>
+    </div>
   </div>
+  <div class="h-[2px] bg-yellow-300/50 my-4"></div>
+
+  <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Home</a>
+  <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🔑 Login</a>
+  <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
+  <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
+  <a class="block text-black p-3 font-semibold" href="Telegram.html">📺 Channels</a>
+  <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();document.getElementById('adsBox').scrollIntoView({behavior:'smooth'})">📢 Ads</a>
+  <a class="block text-black p-3 font-semibold" href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
+  <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
+
+  <!-- ===== THEME COLOR - asitha.top වගේ Menu එක ඇතුලේ ===== -->
+  <div class="h-[2px] bg-black/20 my-3"></div>
+  <p class="font-bold text-black text-[15px] mb-3">Theme Color:</p>
+  <div class="flex flex-wrap gap-3 items-center">
+    <button class="theme-dot active" style="background:#FF4D00" onclick="changeTheme('#FF4D00','#FF2D55',this)"><span class="theme-plus">+</span></button>
+    <button class="theme-dot" style="background:#0F766E" onclick="changeTheme('#0F766E','#059669',this)"></button>
+    <button class="theme-dot" style="background:#E11D48" onclick="changeTheme('#E11D48','#BE123C',this)"></button>
+    <button class="theme-dot" style="background:#6D28D9" onclick="changeTheme('#6D28D9','#4C1D95',this)"></button>
+    <button class="theme-dot" style="background:#2563EB" onclick="changeTheme('#2563EB','#1D4ED8',this)"></button>
+    <button class="theme-dot" style="background:#EC4899" onclick="changeTheme('#EC4899','#DB2777',this)"></button>
+    <!-- Custom Colour Pick කරන + Button එක -->
+    <label class="theme-dot flex items-center justify-center text-xl font-black" style="background:#fff;color:#000">+
+      <input type="color" id="customColor" value="#FF4D00" class="absolute opacity-0 w-0 h-0" oninput="changeTheme(this.value,this.value,null)">
+    </label>
+  </div>
+  <p class="text-black/70 text-[11px] mt-2">+ එකෙන් ඔයාට ඕනම පාටක් ගන්න පුළුවන්!</p>
+
+  <div class="mt-6 bg-black/10 rounded-xl p-3 text-center text-black/50 text-xs">Banner Ad Loading...</div>
 </div>
+
+<!-- TOP BAR -->
+<div class="flex justify-between items-center p-4">
+  <button onclick="openMenu()" class="bg-white/20 border border-white/30 rounded-xl px-2.5 py-2 backdrop-blur-md">
+    <div class="w-6 h-[3px] bg-white my-1 rounded"></div>
+    <div class="w-6 h-[3px] bg-white my-1 rounded"></div>
+    <div class="w-6 h-[3px] bg-white my-1 rounded"></div>
+  </button>
+  <div class="text-[22px] font-black text-white drop-shadow-lg cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">🎬 PRIMAX<span class="text-yellow-400">.MOVIES</span></div>
+  <div class="bg-yellow-400 px-5 py-2 rounded-full font-bold cursor-pointer shadow-lg" onclick="goToLogin()">Login</div>
+</div>
+
+<!-- HERO -->
+<div class="min-h-[55vh] flex flex-col justify-center py-6">
+  <h1 class="text-[52px] leading-tight font-black text-white drop-shadow-xl">PRIMAX<br><span class="text-yellow-400">MOVIES</span><br><span class="bounce-letter">&</span> TRAILERS</h1>
+  <p class="px-5 text-lg text-white">අලුත්ම Movies, Updates & Trailers ඔක්කොම මෙතනින්.</p>
+  <div class="text-white text-sm mt-4 animate-bounce">👇 Scroll Down 👇</div>
+</div>
+
+<div class="reveal">
+  <h2 class="text-white text-center text-xl font-bold mt-5">🎬 Latest Movies - Auto Updated</h2>
+  <div id="movies" class="flex flex-wrap gap-4 justify-center p-4"><p class="text-white text-center">Loading movies...</p></div>
+</div>
+
+<div class="reveal" id="adsBox">
+  <a class="block mx-5 my-3 p-4 rounded-full text-lg font-bold text-white bg-gradient-to-r from-yellow-400 to-orange-500 shadow-xl" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">✅ Get Started Now!</a>
+  <a class="block mx-5 my-3 p-4 rounded-full text-lg font-bold text-white bg-white/10 border-2 border-white/40 backdrop-blur-md" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T">💬 WhatsApp Channel</a>
+  <a class="block mx-5 my-3 p-4 rounded-full text-lg font-bold text-white bg-white/10 border-2 border-white/40 backdrop-blur-md" href="Telegram.html">📲 Telegram Channel</a>
+  <button onclick="openHollywood()" class="px-5 py-3 bg-red-600 text-white rounded-full font-extrabold text-sm">🎬 Hollywood Updates</button>
+</div>
+
+<div class="reveal">
+  <div class="m-7 bg-white/15 backdrop-blur-xl border border-white/30 rounded-3xl overflow-hidden text-center pb-5 shadow-2xl">
+    <img src="https://lumiere-a.akamaihd.net/v1/images/image_c032ad1b.jpeg?region=0,0,540,810" class="w-full block">
+    <h2 class="text-yellow-300 my-4 text-2xl font-bold">🔥 AVENGERS: DOOMSDAY 🔥</h2>
+    <p class="text-white m-0">Coming Soon - 18 Dec 2026</p>
+    <div class="flex justify-center gap-2.5 mt-4">
+      <div class="bg-black/40 p-2.5 rounded-xl min-w-[60px]"><b id="d" class="text-white text-[22px]">00</b><br><span class="text-yellow-300 text-xs">DAYS</span></div>
+      <div class="bg-black/40 p-2.5 rounded-xl min-w-[60px]"><b id="h" class="text-white text-[22px]">00</b><br><span class="text-yellow-300 text-xs">HOURS</span></div>
+      <div class="bg-black/40 p-2.5 rounded-xl min-w-[60px]"><b id="m" class="text-white text-[22px]">00</b><br><span class="text-yellow-300 text-xs">MINS</span></div>
+      <div class="bg-black/40 p-2.5 rounded-xl min-w-[60px]"><b id="s" class="text-white text-[22px]">00</b><br><span class="text-yellow-300 text-xs">SECS</span></div>
+    </div>
+  </div>
 </div>
 <script>
 var target = new Date("Dec 18, 2026 00:00:00").getTime();
 setInterval(function(){var now=new Date().getTime();var diff=target-now;document.getElementById("d").innerHTML=Math.floor(diff/(1000*60*60*24));document.getElementById("h").innerHTML=Math.floor((diff%(1000*60*60*24))/(1000*60*60));document.getElementById("m").innerHTML=Math.floor((diff%(1000*60*60))/(1000*60));document.getElementById("s").innerHTML=Math.floor((diff%(1000*60))/1000);},1000);
 function goToLogin(){var box=document.getElementById("loginBox");if(box)box.scrollIntoView({behavior:"smooth"});}
 </script>
-<div class="reveal">
-<div style="margin:15px; background:#06281C; padding:22px; border-radius:20px; text-align:center; border:2px solid #00FF88; box-shadow:0 0 30px rgba(0,255,136,0.35);">
-  <div id="loginBox">
-    <div style="background:#0B3D2E; padding:18px; border-radius:15px; border:1px solid #00FF88;">
-      <h2 style="color:#00FF88; margin:0;">🔐 LOGIN TO PRIMAX</h2>
-      <p style="color:#B8FFD9; font-size:13px;">Login to request movies & earn coins</p>
-      <input id="userName" placeholder="Your Name" style="width:92%; padding:13px; margin:6px; border-radius:12px; border:1px solid #00FF88; background:#06281C; color:white; outline:none;">
-      <input id="userNum" placeholder="WhatsApp Number" style="width:92%; padding:13px; margin:6px; border-radius:12px; border:1px solid #00FF88; background:#06281C; color:white; outline:none;">
-      <button onclick="doLogin()" style="width:92%; padding:14px; background:#00C853; border:none; border-radius:12px; color:white; font-weight:bold; font-size:16px; box-shadow:0 4px 15px rgba(0,200,83,0.5);">LOGIN NOW</button>
-    </div>
-  </div>
-  <div id="mainBox" style="display:none;">
-    <p id="welcome" style="color:white; font-weight:bold; font-size:17px;"></p>
-    <div style="background:linear-gradient(45deg,#00FF88,#00C853); padding:18px; border-radius:15px; box-shadow:0 0 20px rgba(0,255,136,0.4);">
-      <b style="font-size:26px; color:#06281C;">🪙 <span id="coinBal">0</span> COINS</b><br>
-      <span style="font-size:12px; color:#06281C; font-weight:bold;">1 Movie Request = 10 Coins</span>
-    </div>
-    <h3 style="color:#00FF88; margin-top:20px;">💰 GET COINS 🪙</h3>
-    <div style="background:#0B3D2E; padding:16px; border-radius:15px; margin:10px 0; border:1px solid #00FF88;">
-      <p style="color:white; margin:0; font-weight:bold; font-size:16px;">📢 Follow Our Channel</p>
-      <p style="color:#B8FFD9; font-size:12px; margin:6px;">Follow our WhatsApp Channel & Get 50 Coins</p>
-      <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank" style="display:block; background:#25D366; color:white; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold;">FOLLOW CHANNEL</a>
-      <button onclick="claimFollow()" style="width:100%; padding:11px; background:#00FF88; color:#06281C; border:none; border-radius:10px; margin-top:8px; font-weight:bold;">CLAIM +50 COINS</button>
-    </div>
-    <div style="background:#0B3D2E; padding:16px; border-radius:15px; margin:10px 0; border:1px solid #00FF88;">
-      <p style="color:white; margin:0; font-weight:bold; font-size:16px;">🔗 Share & Earn</p>
-      <p style="color:#B8FFD9; font-size:12px; margin:6px;">Share our channel to 1 friend = 10 Coins<br>Share to 2 friends = 20 Coins</p>
-      <button onclick="shareChannel()" style="width:100%;background:#25D366;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:800;margin:8px 0;">📱 SHARE ON WHATSAPP</button>
-      <button onclick="claimShare()" style="width:100%;padding:12px;background:#00c853;color:#000;border:none;border-radius:10px;font-weight:800;">CLAIM SHARE COINS</button>
-    </div>
-    <h3 style="color:#00FF88;">🎬 REQUEST A MOVIE</h3>
-    <input id="movieName" placeholder="Enter Movie Name" style="width:92%; padding:13px; border-radius:12px; border:1px solid #00FF88; background:#06281C; color:white; outline:none;">
-    <button onclick="sendRequest()" style="width:92%; padding:14px; background:#00C853; color:white; border:none; border-radius:12px; font-weight:bold; margin-top:8px; font-size:15px; box-shadow:0 4px 15px rgba(0,200,83,0.5);">REQUEST MOVIE - 10 COINS</button>
-    <br><button onclick="doLogout()" style="background:none; border:none; color:#888; margin-top:12px;">Logout</button>
-    <p style="color:#7FB89A; font-size:11px;">🔒 Your number is private. Only Admin can see it.</p>
-  </div>
-</div>
-</div>
 
-<!-- ===== THEME COLOUR ===== -->
+<!-- LOGIN -->
 <div class="reveal">
-  <div class="theme-box">
-    <h3>🎨 Theme Colour එක තෝරන්න</h3>
-    <p>ඔයාට ඕන පාට Click කරන්න. ඒ පාට Save වෙනවා!</p>
-    <button class="color-btn" style="background:#FF4D00;" onclick="changeTheme('#FF4D00','#FFC107',this)"></button>
-    <button class="color-btn" style="background:#000;" onclick="changeTheme('#000000','#FF0000',this)"></button>
-    <button class="color-btn" style="background:#0B3DFF;" onclick="changeTheme('#0B3DFF','#00D4FF',this)"></button>
-    <button class="color-btn" style="background:#0B3D2E;" onclick="changeTheme('#0B3D2E','#00FF88',this)"></button>
-    <button class="color-btn" style="background:#6A00FF;" onclick="changeTheme('#6A00FF','#FF00AA',this)"></button>
-    <button class="color-btn" style="background:#FF0090;" onclick="changeTheme('#FF0090','#FFC107',this)"></button>
-    <button class="color-btn" style="background:#111;" onclick="changeTheme('#111111','#FFFFFF',this)"></button>
+  <div class="m-4 bg-emerald-950 p-5 rounded-3xl text-center border-2 border-emerald-400 shadow-2xl">
+    <div id="loginBox">
+      <div class="bg-emerald-900 p-4 rounded-2xl border border-emerald-400">
+        <h2 class="text-emerald-400 font-bold text-xl">🔐 LOGIN TO PRIMAX</h2>
+        <p class="text-emerald-100 text-xs">Login to request movies & earn coins</p>
+        <input id="userName" placeholder="Your Name" class="w-[92%] p-3 m-1.5 rounded-xl border border-emerald-400 bg-emerald-950 text-white outline-none">
+        <input id="userNum" placeholder="WhatsApp Number" class="w-[92%] p-3 m-1.5 rounded-xl border border-emerald-400 bg-emerald-950 text-white outline-none">
+        <button onclick="doLogin()" class="w-[92%] p-3.5 bg-green-600 rounded-xl text-white font-bold shadow-lg">LOGIN NOW</button>
+      </div>
+    </div>
+    <div id="mainBox" style="display:none;">
+      <p id="welcome" class="text-white font-bold"></p>
+      <div class="bg-gradient-to-r from-emerald-300 to-green-500 p-4 rounded-2xl"><b class="text-2xl text-emerald-950">🪙 <span id="coinBal">0</span> COINS</b><br><span class="text-xs font-bold">1 Movie Request = 10 Coins</span></div>
+      <h3 class="text-emerald-400 mt-5 font-bold">💰 GET COINS 🪙</h3>
+      <div class="bg-emerald-900 p-4 rounded-2xl my-2.5 border border-emerald-400">
+        <p class="text-white font-bold m-0">📢 Follow Our Channel</p>
+        <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank" class="block bg-green-500 text-white p-3 rounded-lg font-bold no-underline mt-2">FOLLOW CHANNEL</a>
+        <button onclick="claimFollow()" class="w-full p-2.5 bg-emerald-300 text-emerald-950 rounded-lg mt-2 font-bold">CLAIM +50 COINS</button>
+      </div>
+      <div class="bg-emerald-900 p-4 rounded-2xl my-2.5 border border-emerald-400">
+        <p class="text-white font-bold m-0">🔗 Share & Earn</p>
+        <button onclick="shareChannel()" class="w-full bg-green-500 text-white p-3 rounded-lg font-extrabold my-2">📱 SHARE ON WHATSAPP</button>
+        <button onclick="claimShare()" class="w-full p-3 bg-green-600 rounded-lg font-extrabold">CLAIM SHARE COINS</button>
+      </div>
+      <h3 class="text-emerald-400 font-bold">🎬 REQUEST A MOVIE</h3>
+      <input id="movieName" placeholder="Enter Movie Name" class="w-[92%] p-3 rounded-xl border border-emerald-400 bg-emerald-950 text-white outline-none">
+      <button onclick="sendRequest()" class="w-[92%] p-3.5 bg-green-600 text-white rounded-xl font-bold mt-2">REQUEST MOVIE - 10 COINS</button>
+      <br><button onclick="doLogout()" class="text-zinc-400 mt-3 bg-transparent">Logout</button>
+    </div>
   </div>
 </div>
 
@@ -197,54 +175,46 @@ function doLogin(){var n=document.getElementById("userName").value.trim();var p=
 function showBox(){var u=localStorage.getItem("primax_user");if(u){document.getElementById("loginBox").style.display="none";document.getElementById("mainBox").style.display="block";document.getElementById("welcome").innerHTML="Welcome "+u+" 👋";setCoins(getCoins());}}
 function claimFollow(){if(localStorage.getItem("primax_follow")){alert("You already claimed 50 Coins!");return;}localStorage.setItem("primax_follow","yes");setCoins(getCoins()+50);alert("50 Coins Added! 🪙");}
 let didShare=false;
-function shareChannel(){didShare=true;let msg="🔥 JOIN PRIMAX MOVIES 🔥%0A%0ABest Movie Channel in Sri Lanka! 🎬%0A%0A👉 Follow Here: https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T%0A%0A💰 Get Free Coins & Request Movies!";window.open("https://wa.me/?text="+msg,"_blank");alert("Dan WhatsApp eke friend kenekta yawanna! Ita passe CLAIM obanna.");}
+function shareChannel(){didShare=true;let msg="🔥 JOIN PRIMAX MOVIES 🔥%0A%0ABest Movie Channel in Sri Lanka! 🎬%0A%0A👉 Follow Here: https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T";window.open("https://wa.me/?text="+msg,"_blank");alert("Dan WhatsApp eke friend kenekta yawanna!");}
 function claimShare(){if(!didShare){alert("Mulin SHARE ON WHATSAPP button eka obanna!");return;}setCoins(getCoins()+10);alert("10 Coins Added! 😍");didShare=false;}
-function sendRequest(){var m=document.getElementById("movieName").value.trim();var u=localStorage.getItem("primax_user");var p=localStorage.getItem("primax_num");if(m==""){alert("Enter Movie Name!");return;}if(getCoins()<10){alert("Not enough coins!");return;}setCoins(getCoins()-10);var msg="🎬 NEW MOVIE REQUEST%0A%0AName: "+u+"%0ANumber: "+p+"%0AMovie: "+m+"%0ACoins Left: "+getCoins();window.open("https://wa.me/94786436771?text="+msg,"_blank");document.getElementById("movieName").value="";}
+function sendRequest(){var m=document.getElementById("movieName").value.trim();var u=localStorage.getItem("primax_user");var p=localStorage.getItem("primax_num");if(m==""){alert("Enter Movie Name!");return;}if(getCoins()<10){alert("Not enough coins!");return;}setCoins(getCoins()-10);var msg="🎬 NEW MOVIE REQUEST%0A%0AName: "+u+"%0ANumber: "+p+"%0AMovie: "+m;window.open("https://wa.me/94786436771?text="+msg,"_blank");document.getElementById("movieName").value="";}
 function doLogout(){localStorage.removeItem("primax_user");localStorage.removeItem("primax_num");location.reload();}
 showBox();
 </script>
 
-<!-- ===== WHATSAPP FLOAT ===== -->
-<style>
-#waFloat{position:fixed;bottom:20px;right:20px;z-index:9999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.4);border:none;}
-#waFloat svg{width:34px;height:34px;fill:white;}
-#waPopup{position:fixed;bottom:90px;right:20px;z-index:9999;width:300px;max-width:calc(100vw - 40px);background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,0.3);display:none;}
-#waPopup h3{color:#111;margin:0 0 12px 0;font-size:18px;font-weight:800;}
-.waCard{display:flex;gap:10px;align-items:center;background:#f1f5f9;padding:12px;border-radius:12px;margin-bottom:10px;text-decoration:none;color:#111;}
-.waCard b{font-size:14px;display:block;}
-.waCard span{font-size:12px;color:#555;}
-</style>
-<button id="waFloat" onclick="toggleWa()"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
-<div id="waPopup">
-  <h3>Get Support</h3>
-  <a class="waCard" href="https://wa.me/94786436771?text=Hi%20Primax%20Movies!%20Help%20one" target="_blank"><div>📞</div><div><b>Admin Support (Primax)</b><span>+94786436771</span></div></a>
-  <a class="waCard" href="https://whatsapp.com/channel/0029Vb6GCuD4d0n6M6v7y01" target="_blank"><div>📢</div><div><b>Official WhatsApp Channel</b><span>Join for updates and movies.</span></div></a>
+<button id="waFloat" onclick="toggleWa()" class="fixed bottom-5 right-5 z-[9999] w-[60px] h-[60px] bg-green-500 rounded-full flex items-center justify-center shadow-xl border-none cursor-pointer">
+  <svg viewBox="0 0 24 24" class="w-[34px] h-[34px] fill-white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+<div id="waPopup" class="fixed bottom-[90px] right-5 z-[9999] w-[300px] max-w-[calc(100vw-40px)] bg-white rounded-2xl p-4 shadow-2xl" style="display:none;">
+  <h3 class="text-zinc-900 m-0 mb-3 text-lg font-extrabold">Get Support</h3>
+  <a class="flex gap-2.5 items-center bg-slate-100 p-3 rounded-xl mb-2.5 no-underline text-zinc-900" href="https://wa.me/94786436771?text=Hi%20Primax%20Movies!%20Help%20one" target="_blank"><div>📞</div><div><b class="text-sm block">Admin Support (Primax)</b><span class="text-xs text-zinc-500">+94786436771</span></div></a>
 </div>
 
 <script>
 function toggleWa(){let p=document.getElementById('waPopup');if(p.style.display==='block'){p.style.display='none';}else{p.style.display='block';}}
-function openHollywood(){let user=localStorage.getItem("primax_user");if(!user){alert("Mulin Login wenna ona! 🔐 Hollywood Updates balanna Login wenna!");document.getElementById("loginBox").scrollIntoView({behavior:"smooth"});return;}window.open("Hollywood.html","_blank");}
-function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('show');}
-function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
-function changeTheme(main,accent,btn){
+function openHollywood(){let user=localStorage.getItem("primax_user");if(!user){alert("Mulin Login wenna ona!");document.getElementById("loginBox").scrollIntoView({behavior:"smooth"});return;}window.open("Hollywood.html","_blank");}
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').style.display='block';}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').style.display='none';}
+
+/* ===== asitha.top වගේ Theme System ===== */
+function changeTheme(main,main2,btn){
   document.documentElement.style.setProperty('--main',main);
-  document.documentElement.style.setProperty('--accent',accent);
-  document.body.style.background="linear-gradient(180deg,"+main+" 0%, #FF2D55 50%, #6A00FF 100%)";
+  document.documentElement.style.setProperty('--main2',main2);
   localStorage.setItem('primax_theme_main',main);
-  localStorage.setItem('primax_theme_accent',accent);
-  document.querySelectorAll('.color-btn').forEach(b=>b.classList.remove('active'));
+  localStorage.setItem('primax_theme_main2',main2);
+  document.querySelectorAll('.theme-dot').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
 }
 (function(){
   var m=localStorage.getItem('primax_theme_main');
-  var a=localStorage.getItem('primax_theme_accent');
-  if(m&&a){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--accent',a);document.body.style.background="linear-gradient(180deg,"+m+" 0%, #FF2D55 50%, #6A00FF 100%)";}
+  var m2=localStorage.getItem('primax_theme_main2');
+  if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}
 })();
 </script>
 <script>
 const OMDB_KEY = "11a00413";
 let movieList = ["Avatar", "Avengers Endgame", "Pushpa 2", "Jawan", "Interstellar"];
-async function loadMovies(){let box=document.getElementById("movies");if(!box)return;box.innerHTML="";for(let name of movieList){let res=await fetch(`https://www.omdbapi.com/?t=${name}&apikey=${OMDB_KEY}`);let data=await res.json();if(data.Response==="True"){box.innerHTML+=`<div class="movie-card"><img src="${data.Poster}"><h3>${data.Title}</h3><p>⭐ ${data.imdbRating} | ${data.Year}</p></div>`;}}}
+async function loadMovies(){let box=document.getElementById("movies");if(!box)return;box.innerHTML="";for(let name of movieList){let res=await fetch(`https://www.omdbapi.com/?t=${name}&apikey=${OMDB_KEY}`);let data=await res.json();if(data.Response==="True"){box.innerHTML+=`<div class="w-[160px] bg-white/15 backdrop-blur-md text-white rounded-2xl p-2.5 text-center border border-white/30 shadow-xl"><img src="${data.Poster}" class="w-full rounded-xl"><h3 class="text-sm my-2">${data.Title}</h3><p class="text-xs text-zinc-200 m-0">⭐ ${data.imdbRating} | ${data.Year}</p></div>`;}}}
 loadMovies();
 const observer=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
