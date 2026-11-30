@@ -13,8 +13,6 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
 .reveal.visible{opacity:1;transform:translateY(0)}
 #sideMenu{transition:0.35s}
 #sideMenu.open{left:0}
-@keyframes bounceUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.bounce-letter{display:inline-block;animation:bounceUpDown 1s ease-in-out infinite}
 @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
 .popup-box{animation:popUp 0.4s ease}
 @keyframes fall{to{transform:translateY(105vh)}}
@@ -24,9 +22,12 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
 .theme-plus{position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;background:#FFC107;border-radius:50%;font-size:12px;line-height:18px;color:black;font-weight:900;border:2px solid white}
 #cursor{display:inline-block;animation:blink 0.7s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.footer-link{display:block;color:#475569;padding:8px 0;text-decoration:none;font-size:15px}
+.footer-link:hover{color:#FF4D00}
+.footer-title{color:#F59E0B;font-weight:800;font-size:17px;margin:22px 0 5px 0}
 </style>
 </head>
-<body class="m-0 text-center text-black pb-24">
+<body class="m-0 text-center text-black pb-0">
 
 <!-- ===== LOADING PAGE ===== -->
 <div id="loader" class="fixed inset-0 z-[99999] flex flex-col items-center justify-center" style="background:linear-gradient(180deg,#FF4D00,#FF2D55,#6A00FF);">
@@ -62,7 +63,7 @@ function createSnow(){const f=document.createElement('div');f.className='snowfla
 setInterval(createSnow,200);
 </script>
 
-<!-- ===== HAMBURGER MENU - ADS CHANGE කරලා තියෙන්නේ මෙතන! ===== -->
+<!-- ===== HAMBURGER MENU ===== -->
 <div id="menuOverlay" onclick="closeMenu()" class="fixed inset-0 bg-black/50 hidden z-[10000]"></div>
 <div id="sideMenu" class="fixed top-0 -left-[280px] w-[280px] h-full z-[10001] text-left p-5 overflow-y-auto" style="background:var(--main)">
   <div class="flex justify-between items-center">
@@ -78,7 +79,6 @@ setInterval(createSnow,200);
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
   <a class="block text-black p-3 font-semibold" href="Telegram.html">📺 Channels</a>
-  <!-- ✅ ADS - දැන් අලුත් Page එකට යනවා! -->
   <a class="block text-black p-3 font-semibold" href="Ads.html">📢 Ads</a>
   <a class="block text-black p-3 font-semibold" href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
@@ -96,7 +96,6 @@ setInterval(createSnow,200);
     </label>
   </div>
   <p class="text-black/70 text-[11px] mt-2">+ එකෙන් ඔයාට ඕනම පාටක් ගන්න පුළුවන්!</p>
-  <div class="mt-6 bg-black/10 rounded-xl p-3 text-center text-black/50 text-xs">Banner Ad Loading...</div>
 </div>
 
 <!-- TOP BAR -->
@@ -110,7 +109,7 @@ setInterval(createSnow,200);
   <div class="bg-yellow-400 px-5 py-2 rounded-full font-bold cursor-pointer shadow-lg" onclick="goToLogin()">Login</div>
 </div>
 
-<!-- HERO - TYPING -->
+<!-- HERO -->
 <div class="min-h-[55vh] flex flex-col justify-center py-6 px-4">
   <h1 class="text-[38px] leading-tight font-black text-black">
     The Future of<br>
@@ -202,6 +201,35 @@ function sendRequest(){var m=document.getElementById("movieName").value.trim();v
 function doLogout(){localStorage.removeItem("primax_user");localStorage.removeItem("primax_num");location.reload();}
 showBox();
 </script>
+
+<!-- ===== NEW FOOTER - ASITHA.TOP වගේ ENGLISH වලින් ===== -->
+<footer class="bg-white text-left px-6 pt-6 pb-8 mt-6 rounded-t-[25px] shadow-2xl">
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-link">Home</a>
+  <a href="Telegram.html" class="footer-link">Channels</a>
+  <a href="#" onclick="goToLogin();return false;" class="footer-link">My Profile</a>
+  <a href="Ads.html" class="footer-link">Ads Services</a>
+  <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank" class="footer-link">WhatsApp Channel</a>
+  <a href="#" onclick="goToLogin();return false;" class="footer-link">Earn Coins Services</a>
+
+  <p class="footer-title">Legal Policies</p>
+  <div class="h-[2px] bg-slate-800 my-2"></div>
+  <a href="#" onclick="alert('Privacy Policy - Coming Soon!');return false;" class="footer-link">Privacy Policy</a>
+  <a href="#" onclick="alert('Terms & Conditions - Coming Soon!');return false;" class="footer-link">Terms & Conditions</a>
+  <a href="#" onclick="alert('Return & Refund Policy - Coming Soon!');return false;" class="footer-link">Return & Refund Policy</a>
+
+  <p class="footer-title">Connect</p>
+  <div class="h-[2px] bg-slate-800 my-2"></div>
+  <div class="flex gap-4 mt-3">
+    <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank" class="text-3xl no-underline">▶️</a>
+    <a href="https://wa.me/94786436771" target="_blank" class="text-3xl no-underline">💬</a>
+    <a href="https://github.com" target="_blank" class="text-3xl no-underline">🐙</a>
+    <a href="mailto:primaxmovies@gmail.com" class="text-3xl no-underline">✉️</a>
+  </div>
+
+  <div class="mt-6 pt-4 border-t border-slate-200 text-center">
+    <p class="text-slate-600 text-[13px] leading-relaxed m-0">© 2026 PRIMAX MOVIES. All rights reserved. | Built with 💖 and a 🤖 Heart<br>By Mr. Daham</p>
+  </div>
+</footer>
 
 <button id="waFloat" onclick="toggleWa()" class="fixed bottom-5 right-5 z-[9999] w-[60px] h-[60px] bg-green-500 rounded-full flex items-center justify-center shadow-xl border-none cursor-pointer">
   <svg viewBox="0 0 24 24" class="w-[34px] h-[34px] fill-white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
