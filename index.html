@@ -207,7 +207,7 @@ function doLogout(){localStorage.removeItem("primax_user");localStorage.removeIt
 showBox();
 </script>
 
-<!-- ===== FOOTER - සුදු පාට නෑ! ===== -->
+<!-- ===== FOOTER ===== -->
 <footer class="text-left px-6 pt-6 pb-8 mt-6 bg-black/20 backdrop-blur-xl border-t border-white/20">
   <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="block text-white py-2 no-underline text-[15px]">Home</a>
   <a href="Telegram.html" class="block text-white py-2 no-underline text-[15px]">Channels</a>
@@ -273,7 +273,7 @@ let loadInterval = setInterval(function(){
   loadBar.style.width = progress + "%";
   loadText.innerHTML = "Loading Movies... " + progress + "%";
 }, 200);
-let names = ["PRIMAX", "Daham", "Movies", "PRIMAX"];
+let names = ["PRIMAX", "MOVIES", "Mr.Daham", "TRAILER"];
 let nameIndex = 0, charIndex = 0, isDeleting = false;
 let typedEl = document.getElementById('typedName');
 function typeEffect(){
@@ -301,4 +301,4 @@ const observer=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
-  </html>
+</html>
