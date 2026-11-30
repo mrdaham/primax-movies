@@ -19,13 +19,31 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
 .popup-box{animation:popUp 0.4s ease}
 @keyframes fall{to{transform:translateY(105vh)}}
 .snowflake{position:fixed;top:-10px;color:white;z-index:10000;pointer-events:none;animation:fall linear infinite}
-/* asitha.top වගේ Theme Button */
 .theme-dot{width:38px;height:38px;border-radius:50%;border:3px solid white;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.3);position:relative;flex-shrink:0}
 .theme-dot.active{border-color:#FFD700;transform:scale(1.15)}
 .theme-plus{position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;background:#FFC107;border-radius:50%;font-size:12px;line-height:18px;color:black;font-weight:900;border:2px solid white}
+#cursor{display:inline-block;animation:blink 0.7s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 </style>
 </head>
 <body class="m-0 text-center text-black pb-24">
+
+<!-- ===== LOADING PAGE - asitha.top වගේ ===== -->
+<div id="loader" class="fixed inset-0 z-[99999] flex flex-col items-center justify-center" style="background:linear-gradient(180deg,#FF4D00,#FF2D55,#6A00FF);">
+  <div class="text-7xl animate-bounce">🎬</div>
+  <h1 class="text-white text-4xl font-black mt-2 tracking-wider">PRIMAX</h1>
+  <p class="text-yellow-300 font-bold tracking-[5px] text-sm">.MOVIES</p>
+  <p class="text-white/80 text-xs mt-1">By Mr. Daham</p>
+  <div class="w-[220px] h-[8px] bg-white/20 rounded-full mt-6 overflow-hidden">
+    <div id="loadBar" class="h-full bg-yellow-400 rounded-full" style="width:0%;transition:width 0.2s"></div>
+  </div>
+  <p id="loadText" class="text-white text-xs mt-3">Loading Movies... 0%</p>
+  <div class="flex gap-2 mt-4">
+    <div class="w-2.5 h-2.5 bg-white rounded-full animate-bounce"></div>
+    <div class="w-2.5 h-2.5 bg-yellow-400 rounded-full animate-bounce" style="animation-delay:0.2s"></div>
+    <div class="w-2.5 h-2.5 bg-white rounded-full animate-bounce" style="animation-delay:0.4s"></div>
+  </div>
+</div>
 
 <!-- WELCOME POPUP -->
 <div id="welcomePopup" class="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[9999] p-5">
@@ -44,18 +62,17 @@ function createSnow(){const f=document.createElement('div');f.className='snowfla
 setInterval(createSnow,200);
 </script>
 
-<!-- ===== HAMBURGER MENU - asitha.top වගේම ===== -->
+<!-- ===== HAMBURGER MENU - asitha.top වගේ ===== -->
 <div id="menuOverlay" onclick="closeMenu()" class="fixed inset-0 bg-black/50 hidden z-[10000]"></div>
 <div id="sideMenu" class="fixed top-0 -left-[280px] w-[280px] h-full z-[10001] text-left p-5 overflow-y-auto" style="background:var(--main)">
   <div class="flex justify-between items-center">
-    <h2 class="text-black text-xl font-black">🤖 PRIMAX<span class="text-yellow-200">.top</span></h2>
+    <h2 class="text-black text-xl font-black">🎬 PRIMAX<span class="text-yellow-200">.top</span></h2>
     <div class="flex gap-2 items-center">
       <span class="bg-yellow-300 px-4 py-1.5 rounded-full font-bold text-sm cursor-pointer" onclick="closeMenu();goToLogin()">Login</span>
       <button class="text-2xl font-black text-black" onclick="closeMenu()">✕</button>
     </div>
   </div>
   <div class="h-[2px] bg-yellow-300/50 my-4"></div>
-
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();window.scrollTo({top:0,behavior:'smooth'})">Home</a>
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🔑 Login</a>
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
@@ -64,8 +81,6 @@ setInterval(createSnow,200);
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();document.getElementById('adsBox').scrollIntoView({behavior:'smooth'})">📢 Ads</a>
   <a class="block text-black p-3 font-semibold" href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
-
-  <!-- ===== THEME COLOR - asitha.top වගේ Menu එක ඇතුලේ ===== -->
   <div class="h-[2px] bg-black/20 my-3"></div>
   <p class="font-bold text-black text-[15px] mb-3">Theme Color:</p>
   <div class="flex flex-wrap gap-3 items-center">
@@ -75,13 +90,11 @@ setInterval(createSnow,200);
     <button class="theme-dot" style="background:#6D28D9" onclick="changeTheme('#6D28D9','#4C1D95',this)"></button>
     <button class="theme-dot" style="background:#2563EB" onclick="changeTheme('#2563EB','#1D4ED8',this)"></button>
     <button class="theme-dot" style="background:#EC4899" onclick="changeTheme('#EC4899','#DB2777',this)"></button>
-    <!-- Custom Colour Pick කරන + Button එක -->
     <label class="theme-dot flex items-center justify-center text-xl font-black" style="background:#fff;color:#000">+
       <input type="color" id="customColor" value="#FF4D00" class="absolute opacity-0 w-0 h-0" oninput="changeTheme(this.value,this.value,null)">
     </label>
   </div>
   <p class="text-black/70 text-[11px] mt-2">+ එකෙන් ඔයාට ඕනම පාටක් ගන්න පුළුවන්!</p>
-
   <div class="mt-6 bg-black/10 rounded-xl p-3 text-center text-black/50 text-xs">Banner Ad Loading...</div>
 </div>
 
@@ -96,11 +109,18 @@ setInterval(createSnow,200);
   <div class="bg-yellow-400 px-5 py-2 rounded-full font-bold cursor-pointer shadow-lg" onclick="goToLogin()">Login</div>
 </div>
 
-<!-- HERO -->
-<div class="min-h-[55vh] flex flex-col justify-center py-6">
-  <h1 class="text-[52px] leading-tight font-black text-white drop-shadow-xl">PRIMAX<br><span class="text-yellow-400">MOVIES</span><br><span class="bounce-letter">&</span> TRAILERS</h1>
-  <p class="px-5 text-lg text-white">අලුත්ම Movies, Updates & Trailers ඔක්කොම මෙතනින්.</p>
-  <div class="text-white text-sm mt-4 animate-bounce">👇 Scroll Down 👇</div>
+<!-- ===== HERO - TYPING EFFECT ===== -->
+<div class="min-h-[55vh] flex flex-col justify-center py-6 px-4">
+  <h1 class="text-[38px] leading-tight font-black text-black">
+    The Future of<br>
+    <span id="typedName" class="text-yellow-200"></span><span id="cursor" class="text-yellow-200">|</span><span class="text-black"> & Movies</span>
+  </h1>
+  <p class="text-[15px] text-black/80 mt-3">Build, connect, and scale your movies in Sri Lanka with our robust and coin-rewarded platform.</p>
+  <div class="flex justify-center gap-3 mt-5">
+    <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" class="bg-black text-white px-5 py-3 rounded-full font-bold text-sm no-underline">Get Started →</a>
+    <a href="Telegram.html" class="bg-white/20 border border-white/50 backdrop-blur-md text-black px-5 py-3 rounded-full font-bold text-sm no-underline">View Channels</a>
+  </div>
+  <div class="text-white text-sm mt-5 animate-bounce">👇 Scroll Down 👇</div>
 </div>
 
 <div class="reveal">
@@ -195,8 +215,6 @@ function toggleWa(){let p=document.getElementById('waPopup');if(p.style.display=
 function openHollywood(){let user=localStorage.getItem("primax_user");if(!user){alert("Mulin Login wenna ona!");document.getElementById("loginBox").scrollIntoView({behavior:"smooth"});return;}window.open("Hollywood.html","_blank");}
 function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('menuOverlay').style.display='block';}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuOverlay').style.display='none';}
-
-/* ===== asitha.top වගේ Theme System ===== */
 function changeTheme(main,main2,btn){
   document.documentElement.style.setProperty('--main',main);
   document.documentElement.style.setProperty('--main2',main2);
@@ -205,11 +223,43 @@ function changeTheme(main,main2,btn){
   document.querySelectorAll('.theme-dot').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
 }
-(function(){
-  var m=localStorage.getItem('primax_theme_main');
-  var m2=localStorage.getItem('primax_theme_main2');
-  if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}
-})();
+(function(){var m=localStorage.getItem('primax_theme_main');var m2=localStorage.getItem('primax_theme_main2');if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}})();
+
+// ===== LOADING LOGIC =====
+let progress = 0;
+let loadBar = document.getElementById('loadBar');
+let loadText = document.getElementById('loadText');
+let loader = document.getElementById('loader');
+let loadInterval = setInterval(function(){
+  progress += Math.floor(Math.random() * 15) + 5;
+  if(progress >= 100){
+    progress = 100;
+    clearInterval(loadInterval);
+    setTimeout(function(){loader.style.transition="0.5s";loader.style.opacity="0";setTimeout(function(){loader.style.display="none";},500);},300);
+  }
+  loadBar.style.width = progress + "%";
+  loadText.innerHTML = "Loading Movies... " + progress + "%";
+}, 200);
+
+// ===== TYPING EFFECT =====
+let names = ["PRIMAX", "Daham", "Movies", "PRIMAX"];
+let nameIndex = 0, charIndex = 0, isDeleting = false;
+let typedEl = document.getElementById('typedName');
+function typeEffect(){
+  let currentName = names[nameIndex];
+  if(!isDeleting){
+    typedEl.innerHTML = currentName.substring(0, charIndex + 1);
+    charIndex++;
+    if(charIndex === currentName.length){isDeleting = true;setTimeout(typeEffect, 1500);return;}
+    setTimeout(typeEffect, 120);
+  } else {
+    typedEl.innerHTML = currentName.substring(0, charIndex - 1);
+    charIndex--;
+    if(charIndex === 0){isDeleting = false;nameIndex++;if(nameIndex >= names.length) nameIndex = 0;setTimeout(typeEffect, 400);return;}
+    setTimeout(typeEffect, 60);
+  }
+}
+typeEffect();
 </script>
 <script>
 const OMDB_KEY = "11a00413";
