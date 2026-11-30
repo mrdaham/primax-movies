@@ -28,7 +28,7 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
 </head>
 <body class="m-0 text-center text-black pb-24">
 
-<!-- ===== LOADING PAGE - asitha.top වගේ ===== -->
+<!-- ===== LOADING PAGE ===== -->
 <div id="loader" class="fixed inset-0 z-[99999] flex flex-col items-center justify-center" style="background:linear-gradient(180deg,#FF4D00,#FF2D55,#6A00FF);">
   <div class="text-7xl animate-bounce">🎬</div>
   <h1 class="text-white text-4xl font-black mt-2 tracking-wider">PRIMAX</h1>
@@ -62,7 +62,7 @@ function createSnow(){const f=document.createElement('div');f.className='snowfla
 setInterval(createSnow,200);
 </script>
 
-<!-- ===== HAMBURGER MENU - asitha.top වගේ ===== -->
+<!-- ===== HAMBURGER MENU - ADS CHANGE කරලා තියෙන්නේ මෙතන! ===== -->
 <div id="menuOverlay" onclick="closeMenu()" class="fixed inset-0 bg-black/50 hidden z-[10000]"></div>
 <div id="sideMenu" class="fixed top-0 -left-[280px] w-[280px] h-full z-[10001] text-left p-5 overflow-y-auto" style="background:var(--main)">
   <div class="flex justify-between items-center">
@@ -78,7 +78,8 @@ setInterval(createSnow,200);
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">🎬 Wa Movie</a>
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
   <a class="block text-black p-3 font-semibold" href="Telegram.html">📺 Channels</a>
-  <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();document.getElementById('adsBox').scrollIntoView({behavior:'smooth'})">📢 Ads</a>
+  <!-- ✅ ADS - දැන් අලුත් Page එකට යනවා! -->
+  <a class="block text-black p-3 font-semibold" href="Ads.html">📢 Ads</a>
   <a class="block text-black p-3 font-semibold" href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
   <div class="h-[2px] bg-black/20 my-3"></div>
@@ -109,7 +110,7 @@ setInterval(createSnow,200);
   <div class="bg-yellow-400 px-5 py-2 rounded-full font-bold cursor-pointer shadow-lg" onclick="goToLogin()">Login</div>
 </div>
 
-<!-- ===== HERO - TYPING EFFECT ===== -->
+<!-- HERO - TYPING -->
 <div class="min-h-[55vh] flex flex-col justify-center py-6 px-4">
   <h1 class="text-[38px] leading-tight font-black text-black">
     The Future of<br>
@@ -224,8 +225,6 @@ function changeTheme(main,main2,btn){
   if(btn) btn.classList.add('active');
 }
 (function(){var m=localStorage.getItem('primax_theme_main');var m2=localStorage.getItem('primax_theme_main2');if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}})();
-
-// ===== LOADING LOGIC =====
 let progress = 0;
 let loadBar = document.getElementById('loadBar');
 let loadText = document.getElementById('loadText');
@@ -240,8 +239,6 @@ let loadInterval = setInterval(function(){
   loadBar.style.width = progress + "%";
   loadText.innerHTML = "Loading Movies... " + progress + "%";
 }, 200);
-
-// ===== TYPING EFFECT =====
 let names = ["PRIMAX", "Daham", "Movies", "PRIMAX"];
 let nameIndex = 0, charIndex = 0, isDeleting = false;
 let typedEl = document.getElementById('typedName');
