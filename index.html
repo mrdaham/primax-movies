@@ -84,7 +84,7 @@ setInterval(createSnow,200);
   <a class="block text-black p-3 font-semibold" href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank">👥 Groups</a>
   <a class="block text-black p-3 font-semibold" href="Telegram.html">📺 Channels</a>
   <a class="block text-black p-3 font-semibold" href="Ads.html">📢 Ads</a>
-  <a class="block text-black p-3 font-semibold" href="https://wa.me/94786436771?text=Hi%20Primax%20AI!" target="_blank">🤖 Chat with AI</a>
+  <a class="block text-black p-3 font-semibold" href="chat.html">🤖 Chat with AI</a>
   <a class="block text-black p-3 font-semibold" href="#" onclick="closeMenu();goToLogin()">🪙 Earn Coins</a>
   <div class="h-[2px] bg-black/20 my-3"></div>
   <p class="font-bold text-black text-[15px] mb-3">Theme Color:</p>
@@ -206,6 +206,21 @@ function doLogout(){localStorage.removeItem("primax_user");localStorage.removeIt
 showBox();
 </script>
 
+<!-- ===== CHAT WITH AI - ADDED BY PRIMAX ===== -->
+<div class="reveal px-4 mt-2">
+  <a href="chat.html" class="block bg-white/95 backdrop-blur-xl rounded-3xl p-5 text-left shadow-2xl border-t-4 border-violet-500 no-underline active:scale-95 transition">
+    <div class="flex items-center gap-3">
+      <div class="w-[55px] h-[55px] bg-violet-100 rounded-full flex items-center justify-center text-3xl shrink-0">🤖</div>
+      <div>
+        <h3 class="text-black font-black text-[21px] leading-tight m-0">Chat with AI</h3>
+        <p class="text-gray-500 text-[13px] m-0 mt-1">Ask anything - Movies, Homework, Code & More!</p>
+      </div>
+    </div>
+    <div class="mt-4 bg-gradient-to-r from-violet-600 to-orange-500 text-white text-center p-3.5 rounded-full font-bold text-[15px]">Chat with AI ➤</div>
+  </a>
+</div>
+<!-- ===== END CHAT WITH AI ===== -->
+
 <!-- ===== WHY CHOOSE PRIMAX - BELOW LOGIN + CLICKABLE + ENGLISH ===== -->
 <div class="reveal px-4 mt-6">
   <h2 class="text-[32px] leading-tight font-black text-black text-center">
@@ -213,7 +228,6 @@ showBox();
     <span class="text-yellow-200">PRIMAX.MOVIES?</span>
   </h2>
 
-  <!-- Card 1 - Click -> Hollywood Updates -->
   <a href="Hollywood.html" class="block bg-white/90 backdrop-blur-xl rounded-3xl p-5 text-left mt-5 shadow-2xl border-t-4 border-orange-500 no-underline active:scale-95 transition">
     <div class="w-[50px] h-[50px] bg-orange-100 rounded-full flex items-center justify-center text-2xl">🎬</div>
     <h3 class="text-orange-600 font-black text-[19px] mt-3">Fastest Movie Updates</h3>
@@ -221,7 +235,6 @@ showBox();
     <p class="text-orange-500 font-bold text-[13px] mt-2">Tap to View →</p>
   </a>
 
-  <!-- Card 2 - Click -> Login / Earn Coins -->
   <a href="#" onclick="goToLogin();return false;" class="block bg-white/90 backdrop-blur-xl rounded-3xl p-5 text-left mt-4 shadow-2xl border-t-4 border-green-500 no-underline active:scale-95 transition">
     <div class="w-[50px] h-[50px] bg-green-100 rounded-full flex items-center justify-center text-2xl">🪙</div>
     <h3 class="text-orange-600 font-black text-[19px] mt-3">Earn Coins & Request Movies</h3>
@@ -229,7 +242,6 @@ showBox();
     <p class="text-green-600 font-bold text-[13px] mt-2">Tap to Login →</p>
   </a>
 
-  <!-- Card 3 - Click -> WhatsApp Channel -->
   <a href="https://whatsapp.com/channel/0029VbCdLuvFsn0X7ucf5P3T" target="_blank" class="block bg-white/90 backdrop-blur-xl rounded-3xl p-5 text-left mt-4 shadow-2xl border-t-4 border-purple-500 no-underline active:scale-95 transition">
     <div class="w-[50px] h-[50px] bg-purple-100 rounded-full flex items-center justify-center text-2xl">📱</div>
     <h3 class="text-orange-600 font-black text-[19px] mt-3">WhatsApp Channel Direct</h3>
@@ -237,7 +249,6 @@ showBox();
     <p class="text-purple-600 font-bold text-[13px] mt-2">Tap to Follow →</p>
   </a>
 
-  <!-- Card 4 - Click -> Channels Page -->
   <a href="Telegram.html" class="block bg-white/90 backdrop-blur-xl rounded-3xl p-5 text-left mt-4 shadow-2xl border-t-4 border-blue-500 no-underline active:scale-95 transition">
     <div class="w-[50px] h-[50px] bg-blue-100 rounded-full flex items-center justify-center text-2xl">⚡</div>
     <h3 class="text-orange-600 font-black text-[19px] mt-3">100% Free & No Spam</h3>
@@ -337,4 +348,4 @@ const observer=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
-  </html>
+          </html>
