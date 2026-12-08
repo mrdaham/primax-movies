@@ -22,7 +22,6 @@ body{background:#0a0a0a;color:#fff;height:100vh;display:flex;flex-direction:colu
 <div id="chat"><div class="msg bot">Hi! 👋 I am Primax AI. Ask anything! Movie, Homework, Code - Anything!</div></div>
 <div class="bar"><input id="inp" placeholder="Type here..."><button onclick="send()">➤</button></div>
 <script>
-let chats=[{role:"system",content:"You are Primax AI, like ChatGPT. Friendly. Answer in user's language."}];
 const chatDiv=document.getElementById('chat');
 const inp=document.getElementById('inp');
 function add(t,c){
@@ -39,17 +38,15 @@ let q=inp.value.trim();
 if(!q)return;
 add(q,'me');
 inp.value='';
-chats.push({role:"user",content:q});
-let load=add('Typing...','bot');
+let load=add('Typing... 🤔','bot');
 try{
-let res=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:chats})});
-let data=await res.json();
-let ans=data.choices[0].message.content;
+// NO API KEY - FREE API
+let res=await fetch('https://text.pollinations.ai/' + encodeURIComponent(q));
+let ans=await res.text();
 load.remove();
 add(ans,'bot');
-chats.push({role:"assistant",content:ans});
 }catch(e){
-load.textContent='Net error! Try again!';
+load.textContent='Net error! Please try again!';
 }
 }
 </script>
