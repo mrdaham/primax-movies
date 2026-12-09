@@ -24,30 +24,15 @@ body{background:#0a0a0a;color:#fff;height:100vh;display:flex;flex-direction:colu
 <script>
 const chatDiv=document.getElementById('chat');
 const inp=document.getElementById('inp');
-function add(t,c){
-let d=document.createElement('div');
-d.className='msg '+c;
-d.textContent=t;
-chatDiv.appendChild(d);
-chatDiv.scrollTop=chatDiv.scrollHeight;
-return d;
-}
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chatDiv.appendChild(d);chatDiv.scrollTop=chatDiv.scrollHeight;return d;}
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
 async function send(){
-let q=inp.value.trim();
-if(!q)return;
-add(q,'me');
-inp.value='';
+let q=inp.value.trim();if(!q)return;add(q,'me');inp.value='';
 let load=add('Typing... 🤔','bot');
 try{
-// NO API KEY - FREE API
-let res=await fetch('https://text.pollinations.ai/' + encodeURIComponent(q));
-let ans=await res.text();
-load.remove();
-add(ans,'bot');
-}catch(e){
-load.textContent='Net error! Please try again!';
-}
+let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are Primax AI, friendly ChatGPT. Answer in user language. User: '+q));
+let ans=await res.text();load.remove();add(ans,'bot');
+}catch(e){load.textContent='Net error! Try again!';}
 }
 </script>
 </body>
