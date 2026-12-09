@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image - PRIMAX</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#FF4D00;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.top a{color:white;text-decoration:none;font-size:14px;display:block;margin-top:4px}
+.box{padding:15px;display:flex;flex-direction:column;gap:10px}
+.box textarea{width:100%;padding:13px;border-radius:12px;border:none;outline:none;background:#2a2a2a;color:#fff;font-size:15px;height:80px}
+.box button{background:#FF4D00;border:none;color:#fff;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
+#result{text-align:center;padding:10px}
+#result img{max-width:100%;border-radius:15px;border:2px solid #FF4D00}
+</style>
+</head>
+<body>
+<div class="top">🎨 PRIMAX AI IMAGE<a href="index.html">← Back to Home</a></div>
+<div class="box">
+<textarea id="prompt" placeholder="Describe image... Ex: Funny stickman falling from building"></textarea>
+<button onclick="gen()">✨ Generate Image</button>
+</div>
+<div id="result"><p style="color:#888">Type something and press Generate! 👆</p></div>
+<script>
+async function gen(){
+let q=document.getElementById('prompt').value.trim();
+if(!q){alert('Prompt ekak type karanna!');return;}
+let r=document.getElementById('result');
+r.innerHTML='<p>Generating... 🎨 Wait 10 sec...</p>';
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(q)+'?width=768&height=1024&nologo=true&seed='+Math.floor(Math.random()*99999);
+r.innerHTML='<img src="'+url+'"><br><br><a href="'+url+'" download style="background:#fff;color:#000;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold">⬇️ Download Image</a>';
+}
+</script>
+</body>
+</html>
