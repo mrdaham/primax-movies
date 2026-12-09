@@ -24,9 +24,9 @@ textarea{height:85px}
 <body>
 <div class="top">🍌 PRIMAX AI - NanoBanana PRO<a href="index.html">← Back to Home</a></div>
 <div class="box">
-<input id="apiKey" type="password" placeholder="Paste Your API Key Here (asitha.top Key)">
-<textarea id="prompt" placeholder="Ex: Sticker Man was sleeping peacefully, then a thief sneaked in to steal his phone"></textarea>
-<input id="imageUrl" placeholder="Image URL (Optional - Edit ekak nam witharai)">
+<input id="apiKey" type="text" placeholder="Paste Your API Key Here - asitha.top Key">
+<textarea id="prompt" placeholder="Ex: Avengers Endgame superheroes fighting Thanos, cinematic"></textarea>
+<input id="imageUrl" placeholder="Image URL (Optional)">
 <div class="styles">
 <button onclick="setStyle(this,'Ultra realistic, cinematic, 4k, highly detailed, ')">📸 Realistic PRO</button>
 <button onclick="setStyle(this,'Rico Animations style, funny 2D sticker man, colorful, ')">😂 Sticker Man</button>
@@ -35,49 +35,50 @@ textarea{height:85px}
 </div>
 <button class="gen" onclick="gen()">🍌 Generate - NanoBanana Quality</button>
 </div>
-<p class="note">Powered by NanoBanana API - Gemini Quality - No Bee, No Limit!</p>
+<p class="note">Key 1 parak dammama save wenawa!</p>
 <div id="result"><p style="color:#888">Prompt eka type karala Generate obanna! 👆</p></div>
 <script>
 let extra="";
 function setStyle(b,s){extra=s;document.querySelectorAll('.styles button').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
 let saved=localStorage.getItem('nanobanana_key');
 if(saved) document.getElementById('apiKey').value=saved;
-
 async function gen(){
 let key=document.getElementById('apiKey').value.trim();
 let q=document.getElementById('prompt').value.trim();
 let imgUrl=document.getElementById('imageUrl').value.trim();
-if(!key){alert('Mulin API Key eka danna!');return;}
+if(!key){alert('Mulin API Key eka danna! Uda box eke Key eka paste karanna!');return;}
 if(!q){alert('Prompt ekak type karanna!');return;}
 localStorage.setItem('nanobanana_key',key);
 let r=document.getElementById('result');
-r.innerHTML='<p>🍌 NanoBanana Creating... Wait 15-20 sec...</p><p style="font-size:40px">🎨</p>';
+r.innerHTML='<p>🍌 NanoBanana Creating... Wait 15-30 sec...</p><p style="font-size:40px">🎨</p>';
 let full = extra + q;
 let api = 'https://back.asitha.top/api/nanobanana?apiKey='+encodeURIComponent(key)+'&prompt='+encodeURIComponent(full);
 if(imgUrl) api += '&imageUrl='+encodeURIComponent(imgUrl);
+// CORS Proxy - Browser Block eka bypass karanna
+let proxyApi = 'https://corsproxy.io/?url='+encodeURIComponent(api);
 try{
-let res = await fetch(api);
+let res = await fetch(proxyApi);
 let contentType = res.headers.get('content-type') || '';
-// 1. Direct Image enawanam
 if(contentType.includes('image')){
   let blob = await res.blob();
   let url = URL.createObjectURL(blob);
-  showImg(url);
-  return;
+  showImg(url); return;
 }
-// 2. JSON enawanam
-let data = await res.json();
-console.log(data);
-let url = data.url || data.image || data.imageUrl || data.data?.url || data.result?.url || data.output;
-if(url){ showImg(url); return; }
-// 3. Base64 enawanam
-if(data.imageBase64 || data.base64){
-  showImg("data:image/png;base64,"+(data.imageBase64||data.base64));
-  return;
-}
-r.innerHTML='<p>API eken image ekak awe na! Response: '+JSON.stringify(data).substring(0,300)+'</p>';
+let text = await res.text();
+try{
+  let data = JSON.parse(text);
+  console.log(data);
+  let url = data.url || data.image || data.imageUrl || data.data?.url || data.result?.url || data.output || data.data;
+  if(url && typeof url === 'string' && url.startsWith('http')){ showImg(url); return; }
+  if(data.imageBase64 || data.base64){ showImg("data:image/png;base64,"+(data.imageBase64||data.base64)); return; }
+  r.innerHTML='<p>API Response: '+JSON.stringify(data).substring(0,500)+'</p>';
 }catch(e){
-r.innerHTML='<p>Error! Key eka hari da balanna! 🙏<br>'+e+'</p>';
+  // Text eke URL ekak thibboth
+  if(text.includes('http')){ let m=text.match(/https?:\/\/[^\s"']+\.(jpg|jpeg|png|webp)/); if(m){showImg(m[0]); return;} }
+  r.innerHTML='<p>API Error: '+text.substring(0,500)+'</p>';
+}
+}catch(e){
+r.innerHTML='<p>Error! Net eka check karala ayeth try karanna! 🙏<br>'+e+'</p>';
 }
 }
 function showImg(url){
