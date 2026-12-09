@@ -5,49 +5,84 @@
 <title>AI Image - PRIMAX</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
-.top{background:linear-gradient(90deg,#8B5CF6,#FF4D00);padding:16px;text-align:center;font-size:22px;font-weight:bold}
-.top a{color:white;text-decoration:none;font-size:14px;display:block;margin-top:4px;opacity:.9}
+body{background:#0a0a0a;color:#fff;min-height:100vh}
+.top{background:linear-gradient(90deg,#FFD600,#FF4D00);padding:16px;text-align:center;font-size:22px;font-weight:bold;color:#000}
+.top a{color:#000;text-decoration:none;font-size:14px;display:block;margin-top:4px}
 .box{padding:15px;display:flex;flex-direction:column;gap:10px}
-.box textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #333;outline:none;background:#1c1c1c;color:#fff;font-size:15px;height:90px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:14px;outline:none}
+textarea{height:85px}
 .styles{display:flex;gap:8px;flex-wrap:wrap}
 .styles button{background:#222;color:#fff;padding:9px 14px;border-radius:20px;border:1px solid #444;font-size:13px}
-.styles button.active{background:#FF4D00;border-color:#FF4D00}
-.box .gen{background:linear-gradient(90deg,#8B5CF6,#FF4D00);border:none;color:#fff;padding:15px;border-radius:25px;font-size:17px;font-weight:bold}
+.styles button.active{background:#FFD600;color:#000;border-color:#FFD600;font-weight:bold}
+.gen{background:linear-gradient(90deg,#FFD600,#FF4D00);border:none;color:#000;padding:15px;border-radius:25px;font-size:17px;font-weight:bold}
 #result{text-align:center;padding:10px}
-#result img{max-width:100%;border-radius:16px;border:2px solid #8B5CF6}
-#result a.dl{display:inline-block;background:#fff;color:#000;padding:11px 22px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:12px}
+#result img{max-width:100%;border-radius:16px;border:2px solid #FFD600}
+.dl{display:inline-block;background:#fff;color:#000;padding:11px 22px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:12px}
 .note{color:#888;font-size:12px;text-align:center;padding:0 15px}
 </style>
 </head>
 <body>
-<div class="top">🎨 PRIMAX AI IMAGE PRO<a href="index.html">← Back to Home</a></div>
+<div class="top">🍌 PRIMAX AI - NanoBanana PRO<a href="index.html">← Back to Home</a></div>
 <div class="box">
-<textarea id="prompt" placeholder="Describe image in detail... Ex: Avengers superheroes fighting Thanos, cinematic, realistic, 4k"></textarea>
+<input id="apiKey" type="password" placeholder="Paste Your API Key Here (asitha.top Key)">
+<textarea id="prompt" placeholder="Ex: Sticker Man was sleeping peacefully, then a thief sneaked in to steal his phone"></textarea>
+<input id="imageUrl" placeholder="Image URL (Optional - Edit ekak nam witharai)">
 <div class="styles">
 <button onclick="setStyle(this,'Ultra realistic, cinematic, 4k, highly detailed, ')">📸 Realistic PRO</button>
-<button onclick="setStyle(this,'Rico Animations style, funny 2D stickman, ')">😂 Sticker Man</button>
+<button onclick="setStyle(this,'Rico Animations style, funny 2D sticker man, colorful, ')">😂 Sticker Man</button>
 <button onclick="setStyle(this,'Anime style, colorful, highly detailed, ')">🎌 Anime</button>
 <button onclick="setStyle(this,'3D Pixar style, cute, highly detailed, ')">🧸 3D Pixar</button>
 </div>
-<button class="gen" onclick="gen()">✨ Generate Image - TOP Quality</button>
+<button class="gen" onclick="gen()">🍌 Generate - NanoBanana Quality</button>
 </div>
-<p class="note">⚡ Top Quality FLUX Model - Wait 20 sec for best result</p>
-<div id="result"><p style="color:#888">Type a detailed prompt and press Generate! 👆</p></div>
+<p class="note">Powered by NanoBanana API - Gemini Quality - No Bee, No Limit!</p>
+<div id="result"><p style="color:#888">Prompt eka type karala Generate obanna! 👆</p></div>
 <script>
 let extra="";
-function setStyle(btn,s){extra=s;document.querySelectorAll('.styles button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function setStyle(b,s){extra=s;document.querySelectorAll('.styles button').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+let saved=localStorage.getItem('nanobanana_key');
+if(saved) document.getElementById('apiKey').value=saved;
+
 async function gen(){
+let key=document.getElementById('apiKey').value.trim();
 let q=document.getElementById('prompt').value.trim();
+let imgUrl=document.getElementById('imageUrl').value.trim();
+if(!key){alert('Mulin API Key eka danna!');return;}
 if(!q){alert('Prompt ekak type karanna!');return;}
+localStorage.setItem('nanobanana_key',key);
 let r=document.getElementById('result');
-r.innerHTML='<p>✨ Creating TOP Quality Image...<br>Please wait 15-20 sec...</p><p style="font-size:40px">🎨</p>';
-let full = extra + q + ", ultra detailed, high quality, sharp, professional";
-let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?model=flux&width=1024&height=1024&seed='+Math.floor(Math.random()*999999)+'&nologo=true&enhance=true';
-let img=new Image();
-img.onload=function(){r.innerHTML='<img src="'+url+'"><br><a class="dl" href="'+url+'" download="primax-ai.png">⬇️ Download Image</a><br><br><button onclick="gen()" style="background:#222;color:#fff;padding:10px 20px;border-radius:20px;border:1px solid #444">🔄 Regenerate</button>';};
-img.onerror=function(){r.innerHTML='<p>Limit reached! Please wait 45 sec and try again! 🙏</p>';};
-img.src=url;
+r.innerHTML='<p>🍌 NanoBanana Creating... Wait 15-20 sec...</p><p style="font-size:40px">🎨</p>';
+let full = extra + q;
+let api = 'https://back.asitha.top/api/nanobanana?apiKey='+encodeURIComponent(key)+'&prompt='+encodeURIComponent(full);
+if(imgUrl) api += '&imageUrl='+encodeURIComponent(imgUrl);
+try{
+let res = await fetch(api);
+let contentType = res.headers.get('content-type') || '';
+// 1. Direct Image enawanam
+if(contentType.includes('image')){
+  let blob = await res.blob();
+  let url = URL.createObjectURL(blob);
+  showImg(url);
+  return;
+}
+// 2. JSON enawanam
+let data = await res.json();
+console.log(data);
+let url = data.url || data.image || data.imageUrl || data.data?.url || data.result?.url || data.output;
+if(url){ showImg(url); return; }
+// 3. Base64 enawanam
+if(data.imageBase64 || data.base64){
+  showImg("data:image/png;base64,"+(data.imageBase64||data.base64));
+  return;
+}
+r.innerHTML='<p>API eken image ekak awe na! Response: '+JSON.stringify(data).substring(0,300)+'</p>';
+}catch(e){
+r.innerHTML='<p>Error! Key eka hari da balanna! 🙏<br>'+e+'</p>';
+}
+}
+function showImg(url){
+let r=document.getElementById('result');
+r.innerHTML='<img src="'+url+'"><br><a class="dl" href="'+url+'" download="primax-nanobanana.png" target="_blank">⬇️ Download Image</a><br><br><button onclick="gen()" style="background:#222;color:#fff;padding:10px 20px;border-radius:20px;border:1px solid #444">🔄 Regenerate</button>';
 }
 </script>
 </body>
