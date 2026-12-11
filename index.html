@@ -40,7 +40,7 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
   <p class="text-yellow-300 font-bold tracking-[5px] text-sm">.MOVIES</p>
   <p class="text-white/80 text-xs mt-1">By Mr. Daham</p>
   <div class="w-[220px] h-[8px] bg-white/20 rounded-full mt-6 overflow-hidden">
-    <div id="loadBar" class="h-full bg-yellow-400 rounded-full" style="width:0%;transition:width 0.2s"></div>
+    <div id="loadBar" class="h-full bg-yellow-400 rounded-full" style="width:0%;transition:width 0.1s"></div>
   </div>
   <p id="loadText" class="text-white text-xs mt-3">Loading Movies... 0%</p>
   <div class="flex gap-2 mt-4">
@@ -316,20 +316,21 @@ function changeTheme(main,main2,btn){
   if(btn) btn.classList.add('active');
 }
 (function(){var m=localStorage.getItem('primax_theme_main');var m2=localStorage.getItem('primax_theme_main2');if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}})();
+// ===== PRIMAX FAST LOADER - EXACT 1 SECOND =====
 let progress = 0;
 let loadBar = document.getElementById('loadBar');
 let loadText = document.getElementById('loadText');
 let loader = document.getElementById('loader');
 let loadInterval = setInterval(function(){
-  progress += Math.floor(Math.random() * 15) + 5;
+  progress += 10;
   if(progress >= 100){
     progress = 100;
     clearInterval(loadInterval);
-    setTimeout(function(){loader.style.transition="0.5s";loader.style.opacity="0";setTimeout(function(){loader.style.display="none";},500);},300);
+    setTimeout(function(){loader.style.transition="0.15s";loader.style.opacity="0";setTimeout(function(){loader.style.display="none";},150);},50);
   }
   loadBar.style.width = progress + "%";
   loadText.innerHTML = "Loading Movies... " + progress + "%";
-}, 200);
+}, 100);
 let names = ["PRIMAX", "MOVIES", "Mr.Daham", "TRAILER"];
 let nameIndex = 0, charIndex = 0, isDeleting = false;
 let typedEl = document.getElementById('typedName');
@@ -358,4 +359,4 @@ const observer=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
-</html>
+  </html>
