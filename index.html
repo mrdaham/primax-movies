@@ -50,8 +50,8 @@ body{background:linear-gradient(180deg,var(--main) 0%,var(--main2) 50%,#6A00FF 1
   </div>
 </div>
 
-<!-- WELCOME POPUP -->
-<div id="welcomePopup" class="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[9999] p-5">
+<!-- WELCOME POPUP - HIDDEN FIRST, SHOW AFTER 0.8s -->
+<div id="welcomePopup" style="display:none;" class="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-[9999] p-5">
   <div class="popup-box bg-white rounded-3xl p-7 text-center max-w-[380px] w-full relative shadow-2xl">
     <button class="absolute top-2 right-4 text-2xl text-gray-700" onclick="closePopup()">✕</button>
     <div class="text-5xl">🔔</div>
@@ -316,7 +316,7 @@ function changeTheme(main,main2,btn){
   if(btn) btn.classList.add('active');
 }
 (function(){var m=localStorage.getItem('primax_theme_main');var m2=localStorage.getItem('primax_theme_main2');if(m&&m2){document.documentElement.style.setProperty('--main',m);document.documentElement.style.setProperty('--main2',m2);}})();
-// ===== PRIMAX FAST LOADER - EXACT 1 SECOND =====
+// ===== PRIMAX LOADER 1s + NOTIFICATION 0.8s =====
 let progress = 0;
 let loadBar = document.getElementById('loadBar');
 let loadText = document.getElementById('loadText');
@@ -326,7 +326,17 @@ let loadInterval = setInterval(function(){
   if(progress >= 100){
     progress = 100;
     clearInterval(loadInterval);
-    setTimeout(function(){loader.style.transition="0.15s";loader.style.opacity="0";setTimeout(function(){loader.style.display="none";},150);},50);
+    setTimeout(function(){
+      loader.style.transition="0.15s";
+      loader.style.opacity="0";
+      setTimeout(function(){
+        loader.style.display="none";
+        // Home ekata awith 0.8s kin Notification eka!
+        setTimeout(function(){
+          document.getElementById('welcomePopup').style.display='flex';
+        }, 800);
+      },150);
+    },50);
   }
   loadBar.style.width = progress + "%";
   loadText.innerHTML = "Loading Movies... " + progress + "%";
